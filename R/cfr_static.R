@@ -28,6 +28,11 @@
 #' density at user-specified values, e.g.
 #' `function(x) stats::dgamma(x = x, shape = 5, scale = 1)`.
 #'
+#' When estimating the case fatality risk (CFR), this should be an
+#' onset-to-death delay distribution (the delay between symptom onset and
+#' death). Other delay distributions may be passed to calculate different
+#' disease severity measures, such as the hospitalisation fatality risk.
+#'
 #' @param poisson_threshold The case count above which to use Poisson
 #' approximation. Set to 100 by default. Must be > 0.
 #'
