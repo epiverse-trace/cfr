@@ -264,3 +264,37 @@ test_that("Functions to test delay density work", {
     )
   )
 })
+
+test_that("delay_density documentation specifies onset-to-death delay", {
+  pkg_root <- test_path("..", "..")
+  rd_db <- if (dir.exists(file.path(pkg_root, "man"))) {
+    tools::Rd_db(dir = pkg_root)
+  } else {
+    tools::Rd_db("cfr")
+  }
+
+  rd_files <- c(
+    "cfr_static.Rd",
+    "cfr_rolling.Rd",
+    "cfr_time_varying.Rd",
+    "estimate_ascertainment.Rd",
+    "estimate_outcomes.Rd"
+  )
+
+  for (rd_file in rd_files) {
+    rd <- rd_db[[rd_file]]
+    args_section <- Filter(
+      function(x) identical(attr(x, "Rd_tag"), "\\arguments"),
+      rd
+    )[[1]]
+    delay_item <- Filter(
+      function(x) {
+        identical(attr(x, "Rd_tag"), "\\item") &&
+          identical(paste(unlist(x[[1]]), collapse = ""), "delay_density")
+      },
+      args_section
+    )[[1]]
+    item_text <- paste(unlist(delay_item[[2]]), collapse = "")
+    expect_match(item_text, "onset-to-death", fixed = TRUE)
+  }
+})

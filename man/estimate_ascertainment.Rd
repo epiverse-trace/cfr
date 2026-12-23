@@ -31,7 +31,12 @@ correction is applied in the severity estimation.
 May be \code{NULL}, for no delay correction, or a function that returns the
 density function of a distribution to evaluate
 density at user-specified values, e.g.
-\code{function(x) stats::dgamma(x = x, shape = 5, scale = 1)}.}
+\code{function(x) stats::dgamma(x = x, shape = 5, scale = 1)}.
+
+When estimating the case fatality risk (CFR), this should be an
+onset-to-death delay distribution (the delay between symptom onset and
+death). Other delay distributions may be passed to calculate different
+disease severity measures, such as the hospitalisation fatality risk.}
 }
 \value{
 A \verb{<data.frame>} containing the maximum likelihood estimate estimate
